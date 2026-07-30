@@ -82,7 +82,9 @@ CUSTOM_OBJECTS = {
 # ============================================================
 @st.cache_resource
 def load_artifacts():
-    model = keras.models.load_model('model.keras', custom_objects=CUSTOM_OBJECTS)
+    model = keras.models.load_model(
+        'model.keras', custom_objects=CUSTOM_OBJECTS, safe_mode=False
+    )
     scaler_z = joblib.load('scaler_z.pkl')
     scaler_minmax = joblib.load('scaler_minmax.pkl')
     gender_encoder = joblib.load('gender_encoder.pkl')
